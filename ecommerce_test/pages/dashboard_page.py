@@ -25,3 +25,4 @@ class DashboardPage(BasePage):
         # order can be: "Low to High (Price)" or "High to Low (Price)"
         self.page.locator("div:has-text('Order by') button[role='combobox']").click()
         self.page.get_by_text(order).click()
+        self.page.wait_for_load_state("networkidle")

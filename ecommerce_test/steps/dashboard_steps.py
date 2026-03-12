@@ -2,14 +2,13 @@ from pytest_bdd import given, when, then, scenarios, parsers
 from pages.dashboard_page import DashboardPage
 from pages.login_page import LoginPage
 
-scenarios('../features/dashboard.feature')
-
 
 @given("User logged in")
 def logged_in_page_fixture(page):
     # Use the logged_in_page fixture from conftest.py
-    page LoginPage(page)
-    page.
+    login = LoginPage(page)
+    login.goto()
+    login.login("test@qabrains.com","Password123")
 
 
 @when(parsers.parse('User sort products by "{sort_order}"'))
